@@ -235,6 +235,8 @@ table   {
   })();
 
   var ytPlayer;
+  var ytErrors = 0;
+  var ytStarted = false;
 
   function onYouTubeIframeAPIReady() {
     ytPlayer = new YT.Player('yt-player', {
@@ -244,12 +246,13 @@ table   {
       events: {
         onReady: function () {
           ytPlayer.setVolume(70);
-          ytPlayer.cuePlaylist({ playlist: YT_PLAYLIST, index: 0 });
+          ytPlayer.loadPlaylist({ playlist: YT_PLAYLIST, index: 0 });
           ytPlayer.setLoop(true); // go back to the first song after the last one
         },
         onStateChange: function (e) {
           var btn = document.getElementById('yt-toggle');
           var playing = e.data === YT.PlayerState.PLAYING;
+          if (playing) { ytErrors = 0; ytStarted = true; }
           btn.innerHTML = playing ? '&#10074;&#10074;' : '&#9654;';
           btn.setAttribute('aria-label', playing ? 'Pause' : 'Play');
         }
@@ -290,6 +293,19 @@ table   {
 
   document.getElementById('yt-volume').addEventListener('input', function () {
     if (ytPlayer) ytPlayer.setVolume(this.value);
+  });
+
+   // Browsers block autoplay with sound, so if the music didn't start by itself,
+  // start it on the visitor's first click, tap or key press anywhere on the page.
+  function ytFirstInteraction(e) {
+    if (e.target.closest && e.target.closest('.yt-controls')) return; // buttons do their own job
+    if (ytPlayer && !ytStarted) ytPlayer.playVideo();
+    ['click', 'keydown', 'touchstart'].forEach(function (t) {
+      document.removeEventListener(t, ytFirstInteraction);
+    });
+  }
+  ['click', 'keydown', 'touchstart'].forEach(function (t) {
+    document.addEventListener(t, ytFirstInteraction);
   });
 </script>
 </body>
