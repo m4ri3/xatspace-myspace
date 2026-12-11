@@ -4,79 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Xatspace de Marie</title>
-<script>
-  // >>> Your songs: add as many YouTube video IDs as you want (the part after "v=" in the URL)
-  var YT_PLAYLIST = [
-    'e-CEd6xrRQc',
-    'GkTWxDB21cA',
-    'bn_p95HbHoQ'
-  ];
-
-  // Load the YouTube IFrame API
-  (function () {
-    var tag = document.createElement('script');
-    tag.src = 'https://www.youtube.com/iframe_api';
-    document.head.appendChild(tag);
-  })();
-
-  var ytPlayer;
-
-  function onYouTubeIframeAPIReady() {
-    ytPlayer = new YT.Player('yt-player', {
-      height: '1',
-      width: '1',
-      playerVars: { controls: 0, disablekb: 1, playsinline: 1 },
-      events: {
-        onReady: function () {
-          ytPlayer.setVolume(70);
-          ytPlayer.cuePlaylist({ playlist: YT_PLAYLIST, index: 0 });
-          ytPlayer.setLoop(true); // go back to the first song after the last one
-        },
-        onStateChange: function (e) {
-          var btn = document.getElementById('yt-toggle');
-          var playing = e.data === YT.PlayerState.PLAYING;
-          btn.innerHTML = playing ? '&#10074;&#10074;' : '&#9654;';
-          btn.setAttribute('aria-label', playing ? 'Pause' : 'Play');
-        }
-      }
-    });
-  }
-
-  document.getElementById('yt-toggle').addEventListener('click', function () {
-    if (!ytPlayer) return;
-    ytPlayer.getPlayerState() === YT.PlayerState.PLAYING
-      ? ytPlayer.pauseVideo()
-      : ytPlayer.playVideo();
-  });
-
-  document.getElementById('yt-stop').addEventListener('click', function () {
-    if (!ytPlayer) return;
-    ytPlayer.stopVideo();
-  });
-
-  document.getElementById('yt-prev').addEventListener('click', function () {
-    if (ytPlayer) ytPlayer.previousVideo();
-  });
-
-  document.getElementById('yt-next').addEventListener('click', function () {
-    if (ytPlayer) ytPlayer.nextVideo();
-  });
-
-  document.getElementById('yt-mute').addEventListener('click', function () {
-    if (!ytPlayer) return;
-    if (ytPlayer.isMuted()) {
-      ytPlayer.unMute();
-      this.innerHTML = '&#128266;';
-    } else {
-      ytPlayer.mute();
-      this.innerHTML = '&#128263;';
-    }
-  });
-
-  document.getElementById('yt-volume').addEventListener('input', function () {
-    if (ytPlayer) ytPlayer.setVolume(this.value);
-  });
-</script>
 <style>
 body    {
         margin:0;
@@ -292,5 +219,78 @@ table   {
 </div>
 </div>
 </div>
+<script>
+  // >>> Your songs: add as many YouTube video IDs as you want (the part after "v=" in the URL)
+  var YT_PLAYLIST = [
+    'e-CEd6xrRQc',
+    'GkTWxDB21cA',
+    'bn_p95HbHoQ'
+  ];
+
+  // Load the YouTube IFrame API
+  (function () {
+    var tag = document.createElement('script');
+    tag.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(tag);
+  })();
+
+  var ytPlayer;
+
+  function onYouTubeIframeAPIReady() {
+    ytPlayer = new YT.Player('yt-player', {
+      height: '1',
+      width: '1',
+      playerVars: { controls: 0, disablekb: 1, playsinline: 1 },
+      events: {
+        onReady: function () {
+          ytPlayer.setVolume(70);
+          ytPlayer.cuePlaylist({ playlist: YT_PLAYLIST, index: 0 });
+          ytPlayer.setLoop(true); // go back to the first song after the last one
+        },
+        onStateChange: function (e) {
+          var btn = document.getElementById('yt-toggle');
+          var playing = e.data === YT.PlayerState.PLAYING;
+          btn.innerHTML = playing ? '&#10074;&#10074;' : '&#9654;';
+          btn.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+        }
+      }
+    });
+  }
+
+  document.getElementById('yt-toggle').addEventListener('click', function () {
+    if (!ytPlayer) return;
+    ytPlayer.getPlayerState() === YT.PlayerState.PLAYING
+      ? ytPlayer.pauseVideo()
+      : ytPlayer.playVideo();
+  });
+
+  document.getElementById('yt-stop').addEventListener('click', function () {
+    if (!ytPlayer) return;
+    ytPlayer.stopVideo();
+  });
+
+  document.getElementById('yt-prev').addEventListener('click', function () {
+    if (ytPlayer) ytPlayer.previousVideo();
+  });
+
+  document.getElementById('yt-next').addEventListener('click', function () {
+    if (ytPlayer) ytPlayer.nextVideo();
+  });
+
+  document.getElementById('yt-mute').addEventListener('click', function () {
+    if (!ytPlayer) return;
+    if (ytPlayer.isMuted()) {
+      ytPlayer.unMute();
+      this.innerHTML = '&#128266;';
+    } else {
+      ytPlayer.mute();
+      this.innerHTML = '&#128263;';
+    }
+  });
+
+  document.getElementById('yt-volume').addEventListener('input', function () {
+    if (ytPlayer) ytPlayer.setVolume(this.value);
+  });
+</script>
 </body>
 </html>
